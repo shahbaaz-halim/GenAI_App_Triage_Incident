@@ -1,0 +1,28 @@
+{% set border_class = 'border-support' %}
+{% if ticket.ai_analysis.sentiment >= 5 %}
+    {% set border_class = 'border-escalation' %}
+{% elif ticket.ai_analysis.sentiment >= 3 %}
+    {% set border_class = 'border-complaints' %}
+{% endif %}
+
+<div class="card ticket-card {{ border_class }}">
+    <div class="card-body">
+        <h6 class="card-title">{{ ticket.original_request.subject }}</h6>
+        <span class="badge bg-light text-dark border">{{ ticket.ai_analysis.intent }}</span>
+        <span class="badge bg-dark">Score: {{ ticket.ai_analysis.sentiment }}/5</span>
+        
+        <p class="card-text mt-2 small text-muted">
+            {{ ticket.ai_analysis.summary }}
+        </p>
+        
+        <small class="text-muted" style="font-size: 0.75rem;">
+            MPAN: {{ ticket.ai_analysis.mpan }}
+        </small>
+
+        {% if ticket.ai_analysis.is_duplicate %}
+        <div class="alert alert-danger p-1 mt-2 mb-0 small text-center">
+            ⚠️ Possible Duplicate
+        </div>
+        {% endif %}
+    </div>
+</div>
